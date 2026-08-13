@@ -1,43 +1,42 @@
-# 🛡️ Infraestructura Resiliente (K8s)
+## 🗺️ Roadmap de Evolución del Proyecto
 
-🚀 Paso 1: Clonar el entorno
-Lo primero es bajar los manifiestos a su entorno local o instancia de nube (como Killercoda):
+- [x] **Fase 1: Alta Disponibilidad & Autosanación Base (Completado)**
+  - [x] Despliegue declarativo de microservicios con 3 réplicas mediante `deployment.yaml`.
+  - [x] Simulación de falla crítica mediante la eliminación manual de pods.
+  - [x] Verificación de la capacidad de autosanación (*Self-healing*) del plano de control de Kubernetes.
+  - [x] Inspección de logs en tiempo real para validación de salud operativa.
 
-```bash
-git clone [https://github.com/dbraca11/Infraestructura-Resiliente-K8s-.git](https://github.com/dbraca11/Infraestructura-Resiliente-K8s-.git)
-cd Infraestructura-Resiliente-K8s-
+- [ ] **Fase 2: Estrategias de Tolerancia a Fallas Avanzadas**
+  - [ ] Implementación de `PodDisruptionBudgets` (PDB) para garantizar quórum durante mantenimientos.
+  - [ ] Configuración de Reglas de Anti-Afinidad (*Pod Anti-Affinity*) para evitar concentrar réplicas en un mismo nodo.
+  - [ ] Integración de *Liveness* y *Readiness Probes* con HTTP Healthchecks.
 
-🏗️ Paso 2: Despliegue de la Infraestructura (IaC)
-Gracias al enfoque declarativo de Kubernetes, desplegamos el microservicio con 3 réplicas iniciales para garantizar que, ante la caída de una instancia, el servicio siga operando:
+- [ ] **Fase 3: Observabilidad y Resiliencia Automatizada**
+  - [ ] Alertas automáticas de reinicios inesperados (*CrashLoopBackOff*) vía Alertmanager.
+  - [ ] Pruebas de Chaos Engineering utilizando Chaos Mesh o LitmusChaos.
 
-Bash
-kubectl apply -f deployment.yaml
+---
 
-🔍 Paso 3: Verificación de Disponibilidad
-Comprobamos que las réplicas estén correctamente orquestadas y distribuidas en el clúster:
+## 📊 Roadmap Gráfico
 
-Bash
-kubectl get pods
-⚡ Paso 4: Simulación de Fallo Crítico (Lo que verán en pantalla)
-Para demostrar la resiliencia, simularemos la caída de un nodo o proceso eliminando un pod de forma manual. ¿Qué sucede durante la emulación?
+```mermaid
+flowchart TD
+    subgraph F1["Fase 1: Self-Healing Base (Completado)"]
+        A1["kubectl apply deployment.yaml"]
+        A2["Simulación de Falla (delete pod)"]
+        A3["Recreación Automática de Pods"]
+    end
 
-Detección Inmediata: Kubernetes nota que el estado real (2 pods) no coincide con el estado deseado (3 pods).
+    subgraph F2["Fase 2: Tolerancia Avanzada"]
+        B1["PodDisruptionBudgets (PDB)"]
+        B2["Pod Anti-Affinity Rules"]
+        B3["Liveness & Readiness Probes"]
+    end
 
-Autosanación (Self-Healing): El clúster lanza instantáneamente una nueva instancia para reemplazar la fallida.
+    subgraph F3["Fase 3: Chaos & Observabilidad"]
+        C1["Pruebas de Chaos Engineering"]
+        C2["Alertas Alertmanager (Restarts)"]
+        C3["Zero-Downtime Resilience"]
+    end
 
-Continuidad: El tráfico nunca se interrumpe gracias al balanceo de carga interno.
-
-Bash
-# Ejecute esto mientras observa los pods para ver la magia:
-kubectl delete pod [NOMBRE-DE-UN-POD]
-🛠️ Paso 5: Verificación de Salud (Observabilidad)
-Para demostrar que la nueva instancia está lista para procesar tráfico, revisamos los logs internos del pod recién creado:
-
-Bash
-kubectl logs [nombre-del-nuevo-pod]
-🏁 Conclusión
-Este flujo demuestra cómo la infraestructura moderna se gestiona a sí misma. No necesitamos un operador reiniciando servidores; Kubernetes garantiza que tu aplicación bancaria siempre esté en línea, sin importar los fallos de hardware o software.
-
-
-
-Desarrollado por Darwin Braca IT Monitoring Specialist | DevOps & Cloud Architecture Enthusiast
+    F1 --> F2 --> F3
